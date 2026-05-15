@@ -1,0 +1,30 @@
+<body>
+    <h1>Cadastrar Clube</h1>
+
+    <form action="" method="post">
+        <div>
+            <label>Nome do Clube</label>
+            <input type="text" name="Nome" required>
+        </div>
+
+        <div>
+            <label>Descrição</label>
+            <input type="text" name="Descricao" required></textarea>
+        </div>
+
+        <div>
+            <label>Ano de Fundação</label>
+            <input type="text" name="AnoFundacao" required>
+        </div>
+
+        <div>
+            <label>Patrimônio (Valor)</label>
+            @* Mantemos name="nota" para casar com o Request.Form["nota"] da sua Controller *@
+            <input type="text" name="valor" placeholder="0.000.000,00" required>
+        </div>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <a asp-controller="Clube" asp-action="Index">Voltar</a>
+</body>

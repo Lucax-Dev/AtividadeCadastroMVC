@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h1>Clubes</h1>
+
+    <a asp-controller="Clube" asp-action="Cadastro">Novo Clube</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Ano Fundação</th>
+                <th>Patrimônio</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @* <tr>
+                <td>Corinthians</td>
+                <td>1910</td>
+                <td>2000000000,00</td>
+                <td>O clube mais popular da capital paulista.</td>
+                <td>
+                    <button>Excluir</button>
+                </td>
+            </tr> *@
+
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Nome</td>
+                    <td>@c.Descricao</td>
+                    <td>@c.AnoFundacao</td>
+                    <td>@c.ValorPatrimonio.ToString("C2")</td>
+                    <td>
+                        <form asp-controller="Clube" asp-action="Deletar" method="post"
+                              onsubmit="return confirm('Deseja realmente excluir?');">
+
+                            @* Aqui o ajuste: troque @f.Id por @c.Id *@
+                            <input type="hidden" value="@c.Id" name="id">
+
+                            <button type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+
+</html>
